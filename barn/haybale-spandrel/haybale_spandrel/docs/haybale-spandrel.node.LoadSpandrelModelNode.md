@@ -1,25 +1,6 @@
 # Load Spandrel Model
 
-`haybale-spandrel:node:LoadSpandrelModelNode` · kind: node
-
 Loads a spandrel (PyTorch image) model onto the GPU or CPU, for Upscale Image or Inpaint
-
-## Ports
-
-| id | direction | type | description |
-|---|---|---|---|
-| `status.loaded` | config | `haywire-core:type:STRING` | Architecture, scale, channels, device and precision of the loaded model |
-| `loaded` | outlet | `haywire-core:type:ADD` | Connect it to the node that runs the model; it takes that node's kind of model |
-
-## Settings
-
-| name | bag | default | description |
-|---|---|---|---|
-| `device` | settings | `None` | Where models run: auto (CUDA, then Apple GPU, then CPU), cpu, mps, cuda or cuda:N; type another device and press Enter |
-| `precision` | settings | `None` | Number format the model computes in: auto picks the fastest the model and device support; a choice the model cannot run falls back to fp32 |
-| `loaded` | status | `'< shows after the first run >'` | Architecture, scale, channels, device and precision of the loaded model |
-
-## Notes
 
 Loads a spandrel (PyTorch image) model onto the GPU or CPU, for Upscale Image or Inpaint.
 
@@ -48,3 +29,22 @@ the file (`.pth`, `.safetensors`, `.ckpt`, `.pt`).
 Device and precision default to the library's *Spandrel* settings. Nodes that pick the same
 model with the same device and precision share one loaded copy. The model is
 loaded when the graph runs and freed when it stops.
+
+## Config
+
+- **Loaded** · `STRING` — Architecture, scale, channels, device and precision of the loaded model
+
+## Outlets
+
+- **Model** · `ADD` — Connect it to the node that runs the model; it takes that node's kind of model
+
+## Settings
+
+- **Device** (settings) · default `None` — Where models run: auto (CUDA, then Apple GPU, then CPU), cpu, mps, cuda or cuda:N; type another device and press Enter
+- **Precision** (settings) · default `None` — Number format the model computes in: auto picks the fastest the model and device support; a choice the model cannot run falls back to fp32
+- **Loaded** (status) · default `'< shows after the first run >'` — Architecture, scale, channels, device and precision of the loaded model
+
+## Reference
+
+- Ports: `loaded` (`haywire-core:type:ADD`), `status.loaded` (`haywire-core:type:STRING`)
+- Settings: `settings.device`, `settings.precision`, `status.loaded`

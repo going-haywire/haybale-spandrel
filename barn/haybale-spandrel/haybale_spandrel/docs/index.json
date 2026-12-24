@@ -1,0 +1,668 @@
+{
+  "adapters": [],
+  "examples": {
+    "spandrel-upscale.haywire": {
+      "description": "",
+      "label": "",
+      "libraries": [
+        "haybale-core",
+        "haybale-image",
+        "haybale-spandrel"
+      ],
+      "uses": {
+        "haybale-core:node:BeginPlayEventNode": [
+          "exec"
+        ],
+        "haybale-core:node:CreateFolderNode": [
+          "exec",
+          "next",
+          "path"
+        ],
+        "haybale-core:node:ListFilesNode": [
+          "execute",
+          "files",
+          "next"
+        ],
+        "haybale-core:node:LoopArrayNode": [
+          "array",
+          "execute",
+          "item",
+          "loop_body"
+        ],
+        "haybale-core:node:OutputPathNode": [
+          "out_folder",
+          "path",
+          "stem",
+          "subdir"
+        ],
+        "haybale-core:node:PathExistsNode": [
+          "exec",
+          "missing",
+          "path"
+        ],
+        "haybale-core:node:SplitPathNode": [
+          "path",
+          "stem",
+          "subfolder"
+        ],
+        "haybale-image:node:LoadImageNode": [
+          "image",
+          "path"
+        ],
+        "haybale-image:node:SaveImageNode": [
+          "exec",
+          "image",
+          "path"
+        ],
+        "haybale-spandrel:node:LoadSpandrelModelNode": [
+          "loaded"
+        ],
+        "haybale-spandrel:node:UpscaleImageNode": [
+          "image",
+          "model",
+          "out_image"
+        ]
+      }
+    },
+    "spandrel-upscale_grouped.haywire": {
+      "description": "",
+      "label": "",
+      "libraries": [
+        "haybale-core",
+        "haybale-image",
+        "haybale-spandrel"
+      ],
+      "uses": {
+        "haybale-core:node:BeginPlayEventNode": [
+          "exec"
+        ],
+        "haybale-image:node:SaveImageNode": [
+          "exec",
+          "image",
+          "path"
+        ],
+        "haybale-spandrel:macro:Upscaler": [
+          "in_execute",
+          "out_next",
+          "out_out_image",
+          "out_path"
+        ]
+      }
+    },
+    "spandrel.haywire": {
+      "description": "",
+      "label": "",
+      "libraries": [
+        "haybale-core",
+        "haybale-image",
+        "haybale-spandrel"
+      ],
+      "uses": {
+        "haybale-core:node:BeginPlayEventNode": [
+          "exec"
+        ],
+        "haybale-core:node:RunButtonNode": [
+          "callbacks",
+          "start",
+          "stop"
+        ],
+        "haybale-core:node:ShutdownEventNode": [
+          "exec"
+        ],
+        "haybale-core:node:TickEventNode": [
+          "exec",
+          "listen_callback"
+        ],
+        "haybale-image:node:LoadImageNode": [
+          "image"
+        ],
+        "haybale-image:node:SaveImageNode": [
+          "exec",
+          "image"
+        ],
+        "haybale-image:node:ViewImageNode": [
+          "exec",
+          "image",
+          "image_out",
+          "next"
+        ],
+        "haybale-spandrel:node:LoadSpandrelModelNode": [
+          "loaded"
+        ],
+        "haybale-spandrel:node:UpscaleImageNode": [
+          "image",
+          "model",
+          "out_image"
+        ]
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "assets/pexels-audstories-png16-gray.png",
+      "size": 312545
+    },
+    {
+      "path": "assets/pexels-dieize-nazario-fotografa-de-curitiba-pr-jpeg-exif-orientation6.jpg",
+      "size": 16069
+    },
+    {
+      "path": "assets/pexels-estudiodelarts-jpeg-cmyk.jpg",
+      "size": 67817
+    },
+    {
+      "path": "assets/pexels-felix-schickel-jpeg-srgb-icc.jpg",
+      "size": 63124
+    },
+    {
+      "path": "assets/wheely.jpg",
+      "size": 60577
+    },
+    {
+      "path": "spandrel-upscale.haywire",
+      "size": 67086
+    },
+    {
+      "path": "spandrel-upscale_grouped.haywire",
+      "size": 15764
+    },
+    {
+      "path": "spandrel.haywire",
+      "size": 43630
+    }
+  ],
+  "library": "haybale-spandrel",
+  "nodes": {
+    "haybale-spandrel:macro:Upscaler": {
+      "examples": [
+        "spandrel-upscale_grouped.haywire"
+      ],
+      "ports": [
+        {
+          "data_type": [
+            "haybale-models:type:MODEL_REF"
+          ],
+          "direction": "inlet",
+          "hidden": false,
+          "id": "in_slot_0",
+          "type": [
+            "haybale-models:type:MODEL_REF"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        },
+        {
+          "data_type": [
+            "haywire-core:type:EXEC"
+          ],
+          "direction": "inlet",
+          "hidden": false,
+          "id": "in_execute",
+          "type": [
+            "haywire-core:type:EXEC"
+          ],
+          "wire": "haywire-core:wire:ControlWire"
+        },
+        {
+          "data_type": [
+            "haywire-core:type:STRING"
+          ],
+          "direction": "inlet",
+          "hidden": false,
+          "id": "in_slot_2",
+          "type": [
+            "haywire-core:type:STRING"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        },
+        {
+          "data_type": [
+            "haywire-core:type:FOLDER_PATH"
+          ],
+          "direction": "inlet",
+          "hidden": false,
+          "id": "in_slot_1",
+          "type": [
+            "haywire-core:type:FOLDER_PATH"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        },
+        {
+          "data_type": [
+            "haywire-core:type:FOLDER_PATH"
+          ],
+          "direction": "inlet",
+          "hidden": false,
+          "id": "in_slot_3",
+          "type": [
+            "haywire-core:type:FOLDER_PATH"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        },
+        {
+          "data_type": [
+            "haywire-core:type:STRING"
+          ],
+          "direction": "inlet",
+          "hidden": false,
+          "id": "in_slot_4",
+          "type": [
+            "haywire-core:type:STRING"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        },
+        {
+          "data_type": [
+            "haywire-core:type:EXEC"
+          ],
+          "direction": "outlet",
+          "hidden": false,
+          "id": "out_next",
+          "type": [
+            "haywire-core:type:EXEC"
+          ],
+          "wire": "haywire-core:wire:ControlWire"
+        },
+        {
+          "data_type": [
+            "haybale-image:type:IMAGE"
+          ],
+          "direction": "outlet",
+          "hidden": false,
+          "id": "out_out_image",
+          "type": [
+            "haybale-image:type:IMAGE"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        },
+        {
+          "data_type": [
+            "haywire-core:type:FILE_PATH"
+          ],
+          "direction": "outlet",
+          "hidden": false,
+          "id": "out_path",
+          "type": [
+            "haywire-core:type:FILE_PATH"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        }
+      ]
+    },
+    "haybale-spandrel:node:InpaintNode": {
+      "ports": [
+        {
+          "data_type": [
+            "haybale-image:type:IMAGE"
+          ],
+          "direction": "inlet",
+          "hidden": false,
+          "id": "image",
+          "type": [
+            "haybale-image:type:IMAGE"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        },
+        {
+          "data_type": [
+            "haybale-image:type:GRAY_IMAGE"
+          ],
+          "direction": "inlet",
+          "hidden": false,
+          "id": "mask",
+          "type": [
+            "haybale-image:type:GRAY_IMAGE"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        },
+        {
+          "data_type": [
+            "haybale-spandrel:type:INPAINT_MODEL"
+          ],
+          "direction": "inlet",
+          "hidden": false,
+          "id": "model",
+          "type": [
+            "haybale-spandrel:type:INPAINT_MODEL"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        },
+        {
+          "data_type": [
+            "haybale-image:type:IMAGE"
+          ],
+          "direction": "outlet",
+          "hidden": false,
+          "id": "out_image",
+          "type": [
+            "haybale-image:type:IMAGE"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        }
+      ]
+    },
+    "haybale-spandrel:node:LoadSpandrelModelNode": {
+      "examples": [
+        "spandrel-upscale.haywire",
+        "spandrel.haywire"
+      ],
+      "ports": [
+        {
+          "data_type": [
+            "haywire-core:type:ADD"
+          ],
+          "direction": "outlet",
+          "hidden": false,
+          "id": "loaded",
+          "type": [
+            "haywire-core:type:ADD"
+          ],
+          "wire": "*"
+        },
+        {
+          "data_type": [
+            "haywire-core:type:STRING"
+          ],
+          "direction": "config",
+          "hidden": false,
+          "id": "status.loaded",
+          "type": [
+            "haywire-core:type:STRING"
+          ],
+          "wire": null
+        }
+      ]
+    },
+    "haybale-spandrel:node:SpandrelModelInfoNode": {
+      "ports": [
+        {
+          "data_type": [
+            "haybale-spandrel:type:LOADED_MODEL"
+          ],
+          "direction": "inlet",
+          "hidden": false,
+          "id": "model",
+          "type": [
+            "haybale-spandrel:type:LOADED_MODEL"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        },
+        {
+          "data_type": [
+            "haywire-core:type:STRING"
+          ],
+          "direction": "outlet",
+          "hidden": false,
+          "id": "architecture",
+          "type": [
+            "haywire-core:type:STRING"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        },
+        {
+          "data_type": [
+            "haywire-core:type:STRING"
+          ],
+          "direction": "outlet",
+          "hidden": false,
+          "id": "purpose",
+          "type": [
+            "haywire-core:type:STRING"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        },
+        {
+          "data_type": [
+            "haywire-core:type:INT"
+          ],
+          "direction": "outlet",
+          "hidden": false,
+          "id": "scale",
+          "type": [
+            "haywire-core:type:INT"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        },
+        {
+          "data_type": [
+            "haywire-core:type:INT"
+          ],
+          "direction": "outlet",
+          "hidden": false,
+          "id": "input_channels",
+          "type": [
+            "haywire-core:type:INT"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        },
+        {
+          "data_type": [
+            "haywire-core:type:INT"
+          ],
+          "direction": "outlet",
+          "hidden": false,
+          "id": "output_channels",
+          "type": [
+            "haywire-core:type:INT"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        },
+        {
+          "data_type": [
+            "haywire-core:type:STRING"
+          ],
+          "direction": "outlet",
+          "hidden": false,
+          "id": "tiling",
+          "type": [
+            "haywire-core:type:STRING"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        },
+        {
+          "data_type": [
+            "haywire-core:type:BOOL"
+          ],
+          "direction": "outlet",
+          "hidden": false,
+          "id": "supports_fp16",
+          "type": [
+            "haywire-core:type:BOOL"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        },
+        {
+          "data_type": [
+            "haywire-core:type:BOOL"
+          ],
+          "direction": "outlet",
+          "hidden": false,
+          "id": "supports_bf16",
+          "type": [
+            "haywire-core:type:BOOL"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        },
+        {
+          "data_type": [
+            "haywire-core:type:INT"
+          ],
+          "direction": "outlet",
+          "hidden": false,
+          "id": "min_size",
+          "type": [
+            "haywire-core:type:INT"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        },
+        {
+          "data_type": [
+            "haywire-core:type:INT"
+          ],
+          "direction": "outlet",
+          "hidden": false,
+          "id": "multiple_of",
+          "type": [
+            "haywire-core:type:INT"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        },
+        {
+          "data_type": [
+            "haywire-core:type:BOOL"
+          ],
+          "direction": "outlet",
+          "hidden": false,
+          "id": "noncommercial",
+          "type": [
+            "haywire-core:type:BOOL"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        },
+        {
+          "data_type": [
+            "haywire-core:type:STRING"
+          ],
+          "direction": "outlet",
+          "hidden": false,
+          "id": "device",
+          "type": [
+            "haywire-core:type:STRING"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        },
+        {
+          "data_type": [
+            "haywire-core:type:STRING"
+          ],
+          "direction": "outlet",
+          "hidden": false,
+          "id": "precision",
+          "type": [
+            "haywire-core:type:STRING"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        },
+        {
+          "data_type": [
+            "haywire-core:type:INT"
+          ],
+          "direction": "outlet",
+          "hidden": false,
+          "id": "parameters",
+          "type": [
+            "haywire-core:type:INT"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        }
+      ]
+    },
+    "haybale-spandrel:node:UpscaleImageNode": {
+      "examples": [
+        "spandrel-upscale.haywire",
+        "spandrel.haywire"
+      ],
+      "ports": [
+        {
+          "data_type": [
+            "haybale-image:type:IMAGE"
+          ],
+          "direction": "inlet",
+          "hidden": false,
+          "id": "image",
+          "type": [
+            "haybale-image:type:IMAGE"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        },
+        {
+          "data_type": [
+            "haybale-spandrel:type:IMAGE_MODEL"
+          ],
+          "direction": "inlet",
+          "hidden": false,
+          "id": "model",
+          "type": [
+            "haybale-spandrel:type:IMAGE_MODEL"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        },
+        {
+          "data_type": [
+            "haywire-core:type:FLOAT"
+          ],
+          "direction": "inlet",
+          "hidden": false,
+          "id": "scale",
+          "type": [
+            "haywire-core:type:FLOAT"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        },
+        {
+          "data_type": [
+            "haywire-core:type:STRING"
+          ],
+          "direction": "config",
+          "hidden": false,
+          "id": "tile_size",
+          "type": [
+            "haywire-core:type:STRING"
+          ],
+          "wire": null
+        },
+        {
+          "data_type": [
+            "haywire-core:type:STRING"
+          ],
+          "direction": "config",
+          "hidden": false,
+          "id": "alpha",
+          "type": [
+            "haywire-core:type:STRING"
+          ],
+          "wire": null
+        },
+        {
+          "data_type": [
+            "haybale-image:type:IMAGE"
+          ],
+          "direction": "outlet",
+          "hidden": false,
+          "id": "out_image",
+          "type": [
+            "haybale-image:type:IMAGE"
+          ],
+          "wire": "haywire-core:wire:DataWire"
+        },
+        {
+          "data_type": [
+            "haywire-core:type:PROGRESS"
+          ],
+          "direction": "config",
+          "hidden": false,
+          "id": "progress.main",
+          "type": [
+            "haywire-core:type:PROGRESS"
+          ],
+          "wire": null
+        }
+      ]
+    }
+  },
+  "parents": {
+    "haybale-spandrel:type:IMAGE_MODEL": [
+      "haybale-spandrel:type:LOADED_MODEL"
+    ],
+    "haybale-spandrel:type:INPAINT_MODEL": [
+      "haybale-spandrel:type:LOADED_MODEL"
+    ]
+  },
+  "schema": 1,
+  "source": {
+    "examples": "examples/haybale-spandrel/",
+    "origin": "https://github.com/going-haywire/haybale-spandrel",
+    "path": "barn/haybale-spandrel",
+    "ref": "v0.0.4"
+  },
+  "version": "0.0.4"
+}

@@ -1,14 +1,10 @@
 # Spandrel
 
-`haybale-spandrel:panel:SpandrelSettingsPanel` · kind: panel
+Device, precision and memory budget for spandrel models.
 
 Device, precision and memory budget for spandrel models.
 
-## Details
+## Reference
 
-- **surface**: `barns`
-- **order**: `20`
-
-## Notes
-
-Device, precision and memory budget for spandrel models.
+- surface: `barns`
+- order: `20`

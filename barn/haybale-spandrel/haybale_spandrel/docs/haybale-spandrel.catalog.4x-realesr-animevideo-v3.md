@@ -1,7 +1,5 @@
 # RealESR AnimeVideo v3
 
-`haybale-spandrel:catalog:4x-realesr-animevideo-v3` · kind: catalog
-
 [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) aims at developing Practical Algorithms for General Image/Video Restoration.
 
 Real-ESRGAN aims at developing Practical Algorithms for General Image/Video Restoration.
