@@ -37,3 +37,6 @@ htmlcov/
 # installs your library — haywire share publishes by git URL, so consumers get
 # a clone of this repo, not a built package. If a pattern is only meant for the
 # repo root, anchor it with a leading slash: /build/ not build/.
+
+# What example graphs write (examples/<library>/outputs/), never committed
+examples/*/outputs/

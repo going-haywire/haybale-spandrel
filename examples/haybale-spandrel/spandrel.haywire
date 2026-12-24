@@ -2,7 +2,7 @@
   "format_version": 6,
   "filestem": "spandrel",
   "created_at": "2026-11-02T05:32:41.987230",
-  "modified_at": "2026-12-24T13:25:10.562577",
+  "modified_at": "2026-12-24T17:27:16.038745",
   "requires": {
     "haybale-core": "0.6.11",
     "haybale-image": "0.6.11",
@@ -982,8 +982,8 @@
             },
             "field_data": {
               "value": {
-                "volume": "user:volume:testbed",
-                "relative": "testimage_4x.png"
+                "volume": "haywire-core:volume:examples",
+                "relative": "haybale-spandrel/outputs/testimage_4x.png"
               }
             }
           },
@@ -1204,8 +1204,8 @@
             },
             "field_data": {
               "value": {
-                "volume": "user:volume:testbed",
-                "relative": "testimage_2_4x.png"
+                "volume": "haywire-core:volume:examples",
+                "relative": "haybale-spandrel/outputs/testimage_2_4x.png"
               }
             }
           },
