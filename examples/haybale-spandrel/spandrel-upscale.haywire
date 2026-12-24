@@ -2,7 +2,7 @@
   "format_version": 6,
   "filestem": "spandrel-upscale",
   "created_at": "2026-11-02T08:15:10.797015",
-  "modified_at": "2026-12-24T13:09:56.542826",
+  "modified_at": "2026-12-24T13:25:11.206015",
   "requires": {
     "haybale-core": "0.6.11",
     "haybale-image": "0.6.11",
@@ -1500,8 +1500,8 @@
             },
             "field_data": {
               "value": {
-                "volume": "haywire-core:volume:project",
-                "relative": "assets"
+                "volume": "haywire-core:volume:examples",
+                "relative": "haybale-spandrel/assets"
               }
             }
           },
