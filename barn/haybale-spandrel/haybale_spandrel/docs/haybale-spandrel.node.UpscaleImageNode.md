@@ -1,28 +1,6 @@
 # Upscale Image
 
-`haybale-spandrel:node:UpscaleImageNode` · kind: node
-
 Enlarges or restores an image with a loaded model
-
-## Ports
-
-| id | direction | type | description |
-|---|---|---|---|
-| `image` | inlet | `haybale-image:type:IMAGE` | Image to process |
-| `model` | inlet | `haybale-spandrel:type:IMAGE_MODEL` | A loaded image-to-image model |
-| `scale` | inlet | `haywire-core:type:FLOAT` | Size of the result relative to the input; 0 is the model's own scale |
-| `tile_size` | config | `haywire-core:type:STRING` | Tile edge in pixels; auto fits the memory, none runs the whole image at once |
-| `alpha` | config | `haywire-core:type:STRING` | Alpha channel: resize scales it smoothly, model runs it through the model |
-| `progress.main` | config | `haywire-core:type:PROGRESS` |  |
-| `out_image` | outlet | `haybale-image:type:IMAGE` | The processed image |
-
-## Settings
-
-| name | bag | default | description |
-|---|---|---|---|
-| `main` | progress | `PROGRESS(active=False, fraction=None, label='')` |  |
-
-## Notes
 
 Enlarges or restores an image with a loaded model.
 
@@ -44,3 +22,28 @@ back gray, with a note on the card.
 
 Fields stamped on the image carry over unchanged, so a field holding a position or
 a size in pixels no longer matches the result.
+
+## Inlets
+
+- **Image** · `IMAGE` — Image to process
+- **Model** · `IMAGE_MODEL` — A loaded image-to-image model
+- **Scale** · `FLOAT` — Size of the result relative to the input; 0 is the model's own scale
+
+## Config
+
+- **Tile Size** · `STRING` — Tile edge in pixels; auto fits the memory, none runs the whole image at once
+- **Alpha** · `STRING` — Alpha channel: resize scales it smoothly, model runs it through the model
+- **Tiles** · `PROGRESS`
+
+## Outlets
+
+- **Image** · `IMAGE` — The processed image
+
+## Settings
+
+- **Tiles** (progress) · default `PROGRESS(active=False, fraction=None, label='')`
+
+## Reference
+
+- Ports: `image` (`haybale-image:type:IMAGE`), `model` (`haybale-spandrel:type:IMAGE_MODEL`), `scale` (`haywire-core:type:FLOAT`), `tile_size` (`haywire-core:type:STRING`), `alpha` (`haywire-core:type:STRING`), `out_image` (`haybale-image:type:IMAGE`), `progress.main` (`haywire-core:type:PROGRESS`)
+- Settings: `progress.main`

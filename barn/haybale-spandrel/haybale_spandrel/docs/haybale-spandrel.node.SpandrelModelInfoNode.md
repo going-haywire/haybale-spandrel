@@ -1,30 +1,6 @@
 # Spandrel Model Info
 
-`haybale-spandrel:node:SpandrelModelInfoNode` · kind: node
-
 Tells what a loaded spandrel model is: architecture, purpose, scale, device, precision
-
-## Ports
-
-| id | direction | type | description |
-|---|---|---|---|
-| `model` | inlet | `haybale-spandrel:type:LOADED_MODEL` | Loaded model to describe |
-| `architecture` | outlet | `haywire-core:type:STRING` | Architecture name, such as ESRGAN |
-| `purpose` | outlet | `haywire-core:type:STRING` | What the model does, such as SR or Inpainting |
-| `scale` | outlet | `haywire-core:type:INT` | Upscale factor; 1 for restoration |
-| `input_channels` | outlet | `haywire-core:type:INT` | Channels the model takes: 1, 3 or 4 |
-| `output_channels` | outlet | `haywire-core:type:INT` | Channels the model returns |
-| `tiling` | outlet | `haywire-core:type:STRING` | Whether it can run in tiles: SUPPORTED, DISCOURAGED or INTERNAL |
-| `supports_fp16` | outlet | `haywire-core:type:BOOL` | Whether it runs in half precision (fp16) |
-| `supports_bf16` | outlet | `haywire-core:type:BOOL` | Whether it runs in bfloat16 |
-| `min_size` | outlet | `haywire-core:type:INT` | Smallest input side in pixels |
-| `multiple_of` | outlet | `haywire-core:type:INT` | Input sides must be a multiple of this |
-| `noncommercial` | outlet | `haywire-core:type:BOOL` | Whether the model's architecture is licensed for non-commercial use only |
-| `device` | outlet | `haywire-core:type:STRING` | Where it runs, such as mps or cuda:0 |
-| `precision` | outlet | `haywire-core:type:STRING` | Number format it runs in, such as fp16 |
-| `parameters` | outlet | `haywire-core:type:INT` | Number of weights |
-
-## Notes
 
 Tells what a loaded model is.
 
@@ -41,3 +17,28 @@ Tells what a loaded model is.
   non-commercial use only.
 - `Device`, `Precision`: where and how this copy runs.
 - `Parameters`: the number of weights.
+
+## Inlets
+
+- **Model** · `LOADED_MODEL` — Loaded model to describe
+
+## Outlets
+
+- **Architecture** · `STRING` — Architecture name, such as ESRGAN
+- **Purpose** · `STRING` — What the model does, such as SR or Inpainting
+- **Scale** · `INT` — Upscale factor; 1 for restoration
+- **Input Channels** · `INT` — Channels the model takes: 1, 3 or 4
+- **Output Channels** · `INT` — Channels the model returns
+- **Tiling** · `STRING` — Whether it can run in tiles: SUPPORTED, DISCOURAGED or INTERNAL
+- **fp16** · `BOOL` — Whether it runs in half precision (fp16)
+- **bf16** · `BOOL` — Whether it runs in bfloat16
+- **Min Size** · `INT` — Smallest input side in pixels
+- **Multiple Of** · `INT` — Input sides must be a multiple of this
+- **Non-commercial** · `BOOL` — Whether the model's architecture is licensed for non-commercial use only
+- **Device** · `STRING` — Where it runs, such as mps or cuda:0
+- **Precision** · `STRING` — Number format it runs in, such as fp16
+- **Parameters** · `INT` — Number of weights
+
+## Reference
+
+- Ports: `model` (`haybale-spandrel:type:LOADED_MODEL`), `architecture` (`haywire-core:type:STRING`), `purpose` (`haywire-core:type:STRING`), `scale` (`haywire-core:type:INT`), `input_channels` (`haywire-core:type:INT`), `output_channels` (`haywire-core:type:INT`), `tiling` (`haywire-core:type:STRING`), `supports_fp16` (`haywire-core:type:BOOL`), `supports_bf16` (`haywire-core:type:BOOL`), `min_size` (`haywire-core:type:INT`), `multiple_of` (`haywire-core:type:INT`), `noncommercial` (`haywire-core:type:BOOL`), `device` (`haywire-core:type:STRING`), `precision` (`haywire-core:type:STRING`), `parameters` (`haywire-core:type:INT`)
